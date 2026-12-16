@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Radio Qælia</title>
-<meta name="description" content="Radio Qælia [ Interspecies Sounds ]: an Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds. Interviews and field recordings.">
+<meta name="description" content="Radio Qælia [ Interspecies Sounds ]: an Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds. Interviews.">
 <meta property="og:title" content="Radio Qælia">
 <meta property="og:description" content="An Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds.">
 <meta property="og:image" content="bg.jpg">
@@ -156,7 +156,6 @@ canvas.meter{width:100%;height:46px;border:1px solid var(--ink);image-rendering:
     Radio Qælia [ Interspecies Sounds ]
   </div>
   <button type="button" data-open="interviews">Icelandic Sessions</button>
-  <button type="button" data-open="soundscapes">Field recordings</button>
   <button type="button" data-open="about" class="hide-s">About</button>
   <div class="spacer"></div>
   <span class="clock" id="clock">--:--</span>
@@ -167,10 +166,6 @@ canvas.meter{width:100%;height:46px;border:1px solid var(--ink);image-rendering:
     <button class="icon" type="button" data-open="interviews" id="ic-interviews">
       <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
       <span>Icelandic Sessions</span>
-    </button>
-    <button class="icon" type="button" data-open="soundscapes" id="ic-soundscapes">
-      <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
-      <span>Field recordings</span>
     </button>
     <button class="icon" type="button" data-open="jingle" id="ic-jingle">
       <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
@@ -223,7 +218,7 @@ canvas.meter{width:100%;height:46px;border:1px solid var(--ink);image-rendering:
     </div>
     <div class="about-body">
       <p><b>Radio Qælia</b> is an Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds.</p>
-      <p>Interviews with artists, designers and philosophers, alongside field recordings from above and below the waterline.</p>
+      <p>Interviews with artists, designers and philosophers.</p>
       <p>Initiated by Thomas Pausz (Intelligent Instruments Lab) and Zoé Pasquier (K7 Technosensible). Supported by the Intelligent Instruments Lab and the Cultural Department of the French Embassy in Iceland. Recorded at HafnarHaus, Reykjavík.</p>
     </div>
   </section>
@@ -244,19 +239,13 @@ const LIBRARY = {
     { title: "Tumi Valdimarsson", who: "Interview 06", src: "audio/is-06-tumi-valdimarsson.mp3", dur: 217, desc: "Documentary filmmaker and designer." },
     { title: "Elena Borup", who: "Interview 07", src: "audio/is-07-elena-borup.mp3", dur: 132, desc: "Exchange student at the MA Design & New Environments, Reykjavík." }
   ],
-  soundscapes: [
-    { title: "River", who: "Ytri-Tunga", src: "audio/soundscape-river-ytri-tunga.mp3", dur: 34, desc: "" },
-    { title: "Geothermal pool", who: "Seltún", src: "audio/soundscape-geothermal-pool-seltun.mp3", dur: 30, desc: "" },
-    { title: "Birds", who: "Borgarnes", src: "audio/soundscape-birds-borgarnes.mp3", dur: 21, desc: "" },
-    { title: "Greenhouse plant", who: "Hveragerði", src: "audio/soundscape-greenhouse-plant-hveragerdi.mp3", dur: 68, desc: "" }
-  ],
   jingle: [
     { title: "Jingle Qælia Reykjavík", who: "Station ident", src: "audio/jingle-qaelia-reykjavik.mp3", dur: 12, desc: "" }
   ]
 };
-const NAMES = { interviews: "Icelandic Sessions", soundscapes: "Field recordings", jingle: "Jingle Qælia Reykjavík" };
-const KINDS = { interviews: "Interview", soundscapes: "Field recording", jingle: "Jingle" };
-const TAGS = { interviews: "", soundscapes: "", jingle: "" };
+const NAMES = { interviews: "Icelandic Sessions", jingle: "Jingle Qælia Reykjavík" };
+const KINDS = { interviews: "Interview", jingle: "Jingle" };
+const TAGS = { interviews: "", jingle: "" };
 
 const $ = (id) => document.getElementById(id);
 const audio = $("audio");
@@ -288,7 +277,7 @@ function openFolder(key) {
     b.addEventListener("click", () => { queue = list; load(i, true); });
     li.append(b); $("file-list").append(li);
   });
-  ["interviews", "soundscapes", "jingle"].forEach(k => $("ic-" + k).classList.toggle("is-open", k === key));
+  ["interviews", "jingle"].forEach(k => $("ic-" + k).classList.toggle("is-open", k === key));
   markCurrent(); openWin("w-folder");
 }
 function markCurrent() {
