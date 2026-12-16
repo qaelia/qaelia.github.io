@@ -34,14 +34,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menubar{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:9;
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;
-  background:var(--paper);border-bottom:2px solid var(--ink);
+  background:repeating-linear-gradient(var(--paper) 0 2px,var(--ink) 2px 3px) 0 6px/100% calc(100% - 12px) no-repeat var(--paper);
+  border-bottom:2px solid var(--ink);
   padding-block:5px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   font:12px/1 var(--pixel);text-transform:uppercase;letter-spacing:.04em;
 }
-.menubar .brand{display:flex;align-items:center;gap:8px;font-size:13px}
-.menubar button{all:unset;cursor:pointer;padding:3px 6px}
+.menubar .brand{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--paper);padding:3px 8px}
+.menubar .clock{background:var(--paper);padding:3px 8px}
+.menubar button{all:unset;cursor:pointer;padding:3px 8px;background:var(--paper)}
 .menubar button:hover,.menubar button:focus-visible{background:var(--select);color:var(--select-fg)}
 .menubar .spacer{flex:1}
 .menubar .clock{font-variant-numeric:tabular-nums}
