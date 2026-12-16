@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Radio Qælia</title>
+<meta name="description" content="Radio Qælia [ Interspecies Sounds ]: an Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds. Interviews and field recordings.">
+<meta property="og:title" content="Radio Qælia">
+<meta property="og:description" content="An Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds.">
+<meta property="og:image" content="bg.jpg">
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a 1-bit desktop (menu bar, folder icons, draggable windows) laid over a glitched landscape. Single deliberate look. */
+:root{
+  --ink:#000;
+  --paper:#fff;
+  --shade:#c9c9c9;
+  --select:#000;
+  --select-fg:#fff;
+  --desk:#5a6b8c;
+  --pixel:"Silkscreen", "Courier New", monospace;
+  --mono:"IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{
+  background:var(--desk) url("bg.jpg") center/cover no-repeat fixed;
+  color:var(--ink);
+  font:13px/1.45 var(--mono);
+  overflow:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+
+/* menu bar */
+.menubar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:9;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;
+  background:var(--paper);border-bottom:2px solid var(--ink);
+  padding-block:5px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  font:12px/1 var(--pixel);text-transform:uppercase;letter-spacing:.04em;
+}
+.menubar .brand{display:flex;align-items:center;gap:8px;font-size:13px}
+.menubar button{all:unset;cursor:pointer;padding:3px 6px}
+.menubar button:hover,.menubar button:focus-visible{background:var(--select);color:var(--select-fg)}
+.menubar .spacer{flex:1}
+.menubar .clock{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.menubar .hide-s{display:none}}
+
+/* desktop */
+.desk{
+  position:relative;height:calc(100% - 30px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px;
+}
+.icons{
+  position:absolute;top:20px;right:max(20px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px;align-items:center;z-index:1;
+}
+.icon{
+  all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-align:center;
+}
+.icon svg{width:52px;height:auto;image-rendering:pixelated}
+.icon span{
+  font:11px/1.2 var(--pixel);background:var(--paper);padding:2px 4px;border:1px solid var(--ink);
+}
+.icon:focus-visible span,.icon.is-open span{background:var(--select);color:var(--select-fg)}
+.icon:focus-visible svg,.icon.is-open svg{filter:invert(1)}
+
+/* windows */
+.win{
+  position:absolute;background:var(--paper);border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  display:flex;flex-direction:column;max-width:calc(100vw - 32px);
+}
+.win[hidden]{display:none!important}
+.titlebar{
+  display:flex;align-items:center;gap:8px;height:22px;padding:0 6px;
+  border-bottom:2px solid var(--ink);cursor:grab;user-select:none;touch-action:none;
+  background:repeating-linear-gradient(var(--paper) 0 2px,var(--ink) 2px 3px) 0 4px/100% 15px no-repeat;
+  background-color:var(--paper);
+}
+.win:not(.is-front) .titlebar{background:var(--paper)}
+.titlebar h2{
+  margin:0 auto;padding:0 8px;background:var(--paper);
+  font:11px/22px var(--pixel);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.close{all:unset;cursor:pointer;width:11px;height:11px;border:2px solid var(--ink);background:var(--paper);flex:none}
+.close:hover,.close:focus-visible{background:var(--ink)}
+.statusline{
+  display:flex;justify-content:space-between;gap:12px;padding:4px 8px;border-bottom:1px solid var(--ink);
+  font:10px/1.4 var(--pixel);text-transform:uppercase;
+}
+
+/* folder list */
+.files{list-style:none;margin:0;padding:6px;overflow:auto;max-height:340px}
+.files button{
+  all:unset;box-sizing:border-box;cursor:pointer;width:100%;
+  display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 6px;
+}
+.files button:hover{outline:1px dotted var(--ink)}
+.files button:focus-visible,.files button.is-current{background:var(--select);color:var(--select-fg)}
+.files button.is-current svg,.files button:focus-visible svg{filter:invert(1)}
+.files svg{width:16px;height:auto}
+.files .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.files .name small{display:block;font-size:11px;opacity:.75}
+.files .dur{font-variant-numeric:tabular-nums}
+
+/* player */
+.player-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.kind{font:10px/1 var(--pixel);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);padding:3px 5px;align-self:flex-start}
+.player-body h3{margin:0;font:600 17px/1.25 var(--mono);text-wrap:balance}
+.who{margin:-6px 0 0;font-style:italic}
+.desc{margin:0;max-width:52ch}
+canvas.meter{width:100%;height:46px;border:1px solid var(--ink);image-rendering:pixelated;display:block}
+.scrub{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.scrub input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:10px;border:1px solid var(--ink);background:var(--paper);margin:0}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:16px;background:var(--ink);border:0;cursor:pointer}
+.scrub input::-moz-range-thumb{width:10px;height:16px;background:var(--ink);border:0;border-radius:0;cursor:pointer}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  all:unset;cursor:pointer;font:11px/1 var(--pixel);text-transform:uppercase;
+  border:2px solid var(--ink);padding:9px 12px;min-height:14px;box-shadow:2px 2px 0 var(--ink);background:var(--paper);
+}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn:focus-visible{outline:2px dotted var(--ink);outline-offset:3px}
+.btn.primary{background:var(--ink);color:var(--paper);min-width:64px;text-align:center}
+.note{font-size:11px;opacity:.75;margin:0}
+
+/* about */
+.about-body{padding:14px;display:flex;flex-direction:column;gap:10px;max-width:46ch}
+.about-body p{margin:0}
+
+/* placement on desktop */
+#w-folder{left:max(28px,env(safe-area-inset-left,0px));top:28px;width:420px}
+#w-player{left:480px;top:150px;width:400px}
+#w-about{left:200px;top:90px;width:380px}
+
+/* phone: icons in a row, windows stacked in a scrolling column */
+@media (max-width:760px){
+  body{overflow:auto}
+  .desk{height:auto;display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
+  .icons{position:static;flex-direction:row;justify-content:center;flex-wrap:wrap}
+  .win{position:relative;left:auto!important;top:auto!important;width:auto!important;max-width:none}
+  .titlebar{cursor:default}
+}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+
+<header class="menubar">
+  <div class="brand">
+    <svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM3 3h1v4H3z"/></svg>
+    Radio Qælia [ Interspecies Sounds ]
+  </div>
+  <button type="button" data-open="interviews">Icelandic Sessions</button>
+  <button type="button" data-open="soundscapes">Field recordings</button>
+  <button type="button" data-open="about" class="hide-s">About</button>
+  <div class="spacer"></div>
+  <span class="clock" id="clock">--:--</span>
+</header>
+
+<main class="desk" id="desk">
+  <nav class="icons" aria-label="Folders">
+    <button class="icon" type="button" data-open="interviews" id="ic-interviews">
+      <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
+      <span>Icelandic Sessions</span>
+    </button>
+    <button class="icon" type="button" data-open="soundscapes" id="ic-soundscapes">
+      <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
+      <span>Field recordings</span>
+    </button>
+    <button class="icon" type="button" data-open="jingle" id="ic-jingle">
+      <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5 1.5h5l1 1.5h8.5v10.5H.5z"/><path stroke="#000" d="M.5 4.5h15"/></svg>
+      <span>Jingle Qælia Reykjavík</span>
+    </button>
+    <button class="icon" type="button" data-open="about" id="ic-about">
+      <svg viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h8l3 3v12H.5z"/><path fill="none" stroke="#000" d="M8.5.5v3h3M2 7.5h7M2 9.5h7M2 11.5h5"/></svg>
+      <span>Read me</span>
+    </button>
+  </nav>
+
+  <section class="win is-front" id="w-folder" aria-labelledby="folder-title">
+    <div class="titlebar" data-drag>
+      <button class="close" type="button" aria-label="Close folder" data-close="w-folder"></button>
+      <h2 id="folder-title">Icelandic Sessions</h2>
+    </div>
+    <div class="statusline"><span id="folder-count">0 items</span><span id="folder-tag"></span></div>
+    <ul class="files" id="file-list"></ul>
+  </section>
+
+  <section class="win" id="w-player" aria-labelledby="player-title">
+    <div class="titlebar" data-drag>
+      <button class="close" type="button" aria-label="Close player" data-close="w-player"></button>
+      <h2 id="player-title">Now playing</h2>
+    </div>
+    <div class="player-body">
+      <span class="kind" id="p-kind">Interview</span>
+      <h3 id="p-title">Title</h3>
+      <p class="who" id="p-who"></p>
+      <p class="desc" id="p-desc"></p>
+      <canvas class="meter" id="meter" width="120" height="23" aria-hidden="true"></canvas>
+      <div class="scrub">
+        <span id="t-cur">00:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in track">
+        <span id="t-dur">00:00</span>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" id="prev" aria-label="Previous track">&lt;&lt;</button>
+        <button class="btn primary" type="button" id="play">Play</button>
+        <button class="btn" type="button" id="next" aria-label="Next track">&gt;&gt;</button>
+      </div>
+      <p class="note" id="p-note">Audio for this track is not uploaded yet, so playback is simulated.</p>
+    </div>
+  </section>
+
+  <section class="win" id="w-about" aria-labelledby="about-title" hidden>
+    <div class="titlebar" data-drag>
+      <button class="close" type="button" aria-label="Close" data-close="w-about"></button>
+      <h2 id="about-title">Read me</h2>
+    </div>
+    <div class="about-body">
+      <p><b>Radio Qælia</b> is an Icelandic-French experimental radio project exploring contemporary mediations of non-human sounds.</p>
+      <p>Interviews with artists, designers and philosophers, alongside field recordings from above and below the waterline.</p>
+      <p>Initiated by Thomas Pausz (Intelligent Instruments Lab) and Zoé Pasquier (K7 Technosensible). Supported by the Intelligent Instruments Lab and the Cultural Department of the French Embassy in Iceland. Recorded at HafnarHaus, Reykjavík.</p>
+    </div>
+  </section>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+// Track list.
+const LIBRARY = {
+  interviews: [
+    { title: "Play all", who: "All interviews in one track", src: "audio/is-00-all-interviews-v3.mp3", dur: 2147, desc: "The complete Icelandic Sessions, one interview after another." },
+    { title: "Simon Reminzinsky", who: "Interview 01", src: "audio/is-02-simon.mp3", dur: 677, desc: "Simon Reminzinsky is an interdisciplinary artist exploring hyperrealism and the synthesis of natural sounds." },
+    { title: "Huanzhe Hu", who: "Interview 02", src: "audio/is-01-huanzhe-hu.mp3", dur: 460, desc: "Huanzhe Hu is an interdisciplinary artist working mainly with site-specific sound installations." },
+    { title: "Toto", who: "Interview 03", src: "audio/is-03-toto.mp3", dur: 177, desc: "Design student at the Iceland University of the Arts and lead singer in Icelandic punk bands, currently researching forest fires." },
+    { title: "Heimir Hlöðversson", who: "Interview 04", src: "audio/is-04-heimir-hlodversson.mp3", dur: 225, desc: "Filmmaker and media artist." },
+    { title: "Odinn Finnson-Bell", who: "Interview 05", src: "audio/is-05-odinn-finnsson-bell.mp3", dur: 252, desc: "Design student, pianist and engineer." },
+    { title: "Tumi Valdimarsson", who: "Interview 06", src: "audio/is-06-tumi-valdimarsson.mp3", dur: 217, desc: "Documentary filmmaker and designer." },
+    { title: "Elena Borup", who: "Interview 07", src: "audio/is-07-elena-borup.mp3", dur: 132, desc: "MA student at the Iceland University of the Arts." }
+  ],
+  soundscapes: [
+    { title: "River", who: "Ytri-Tunga", src: "audio/soundscape-river-ytri-tunga.mp3", dur: 34, desc: "" },
+    { title: "Geothermal pool", who: "Seltún", src: "audio/soundscape-geothermal-pool-seltun.mp3", dur: 30, desc: "" },
+    { title: "Birds", who: "Borgarnes", src: "audio/soundscape-birds-borgarnes.mp3", dur: 21, desc: "" },
+    { title: "Greenhouse plant", who: "Hveragerði", src: "audio/soundscape-greenhouse-plant-hveragerdi.mp3", dur: 68, desc: "" }
+  ],
+  jingle: [
+    { title: "Jingle Qælia Reykjavík", who: "Station ident", src: "audio/jingle-qaelia-reykjavik.mp3", dur: 12, desc: "" }
+  ]
+};
+const NAMES = { interviews: "Icelandic Sessions", soundscapes: "Field recordings", jingle: "Jingle Qælia Reykjavík" };
+const KINDS = { interviews: "Interview", soundscapes: "Field recording", jingle: "Jingle" };
+const TAGS = { interviews: "", soundscapes: "", jingle: "" };
+
+const $ = (id) => document.getElementById(id);
+const audio = $("audio");
+let folder = "interviews", queue = LIBRARY.interviews, idx = 0;
+let playing = false, simulated = true, simPos = 0, lastTick = 0, zTop = 3;
+
+const fmt = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const soundIcon = '<svg viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h8l3 3v12H.5z"/><path fill="none" stroke="#000" d="M8.5.5v3h3"/><path fill="#000" d="M2 9h1v3H2zM4 7h1v7H4zM6 8h1v5H6zM8 10h1v2H8z"/></svg>';
+
+/* windows */
+function front(win) { win.style.zIndex = ++zTop; document.querySelectorAll(".win").forEach(w => w.classList.toggle("is-front", w === win)); }
+function openWin(id) { const w = $(id); w.hidden = false; front(w); }
+
+function openFolder(key) {
+  folder = key;
+  $("folder-title").textContent = NAMES[key];
+  const list = LIBRARY[key];
+  $("folder-count").textContent = list.length + (list.length === 1 ? " item" : " items");
+  $("folder-tag").textContent = TAGS[key];
+  $("file-list").innerHTML = "";
+  list.forEach((t, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "f-" + key + "-" + i;
+    b.innerHTML = soundIcon + '<span class="name"></span><span class="dur"></span>';
+    b.querySelector(".name").textContent = t.title;
+    const sm = document.createElement("small"); sm.textContent = t.who; b.querySelector(".name").append(sm);
+    b.querySelector(".dur").textContent = fmt(t.dur);
+    b.addEventListener("click", () => { queue = list; load(i, true); });
+    li.append(b); $("file-list").append(li);
+  });
+  ["interviews", "soundscapes", "jingle"].forEach(k => $("ic-" + k).classList.toggle("is-open", k === key));
+  markCurrent(); openWin("w-folder");
+}
+function markCurrent() {
+  document.querySelectorAll(".files button").forEach(b => b.classList.toggle("is-current", queue === LIBRARY[folder] && b.id === "f-" + folder + "-" + idx));
+}
+
+/* player */
+function load(i, autoplay) {
+  idx = (i + queue.length) % queue.length;
+  const t = queue[idx];
+  pause();
+  $("p-kind").textContent = KINDS[Object.keys(LIBRARY).find(k => LIBRARY[k] === queue)];
+  $("p-title").textContent = t.title;
+  $("p-who").textContent = t.who;
+  $("p-desc").textContent = t.desc; $("p-desc").hidden = !t.desc;
+  $("t-dur").textContent = fmt(t.dur);
+  simPos = 0; $("seek").value = 0; $("t-cur").textContent = "00:00";
+  simulated = !t.src;
+  if (t.src) { audio.src = t.src; } else { audio.removeAttribute("src"); }
+  $("p-note").hidden = !simulated;
+  markCurrent(); openWin("w-player");
+  if (autoplay) play();
+}
+function duration() { return simulated ? queue[idx].dur : (audio.duration || queue[idx].dur); }
+function position() { return simulated ? simPos : audio.currentTime; }
+function play() {
+  playing = true; $("play").textContent = "Pause"; lastTick = performance.now();
+  if (!simulated) audio.play().catch(() => { simulated = true; $("p-note").hidden = false; });
+}
+function pause() { playing = false; $("play").textContent = "Play"; if (!simulated) audio.pause(); }
+
+$("play").addEventListener("click", () => playing ? pause() : play());
+$("prev").addEventListener("click", () => load(idx - 1, playing));
+$("next").addEventListener("click", () => load(idx + 1, playing));
+$("seek").addEventListener("input", (e) => {
+  const p = e.target.value / 1000 * duration();
+  if (simulated) simPos = p; else audio.currentTime = p;
+});
+audio.addEventListener("error", () => { if (audio.getAttribute("src")) { simulated = true; $("p-note").hidden = false; } });
+audio.addEventListener("ended", () => load(idx + 1, true));
+
+/* pixel level meter */
+const cv = $("meter"), cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let levels = new Array(60).fill(0);
+function drawMeter(now) {
+  if (playing && simulated) {
+    simPos += (now - lastTick) / 1000; lastTick = now;
+    if (simPos >= duration()) { load(idx + 1, true); }
+  }
+  if (playing) {
+    const d = duration(), p = position();
+    $("seek").value = Math.round(p / d * 1000); $("t-cur").textContent = fmt(p);
+  }
+  cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = "#000";
+  const base = queue === LIBRARY.interviews ? 0.45 : 0.3;
+  for (let i = 0; i < levels.length; i++) {
+    const target = playing && !reduce ? base + Math.random() * (0.55 - Math.abs(Math.sin(now / 900 + i / 6)) * 0.3) : 0.06;
+    levels[i] += (target - levels[i]) * 0.3;
+    const h = Math.max(1, Math.round(levels[i] * (cv.height - 2)));
+    cx.fillRect(i * 2, Math.round((cv.height - h) / 2), 1, h);
+  }
+  requestAnimationFrame(drawMeter);
+}
+requestAnimationFrame((n) => { lastTick = n; drawMeter(n); });
+
+/* open buttons, close buttons */
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.open; if (k === "about") openWin("w-about"); else openFolder(k);
+}));
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", (e) => {
+  e.stopPropagation(); const w = $(b.dataset.close); w.hidden = true; if (w.id === "w-player") pause();
+  if (w.id === "w-folder") document.querySelectorAll(".icon").forEach(i => i.classList.remove("is-open"));
+}));
+document.querySelectorAll(".win").forEach(w => w.addEventListener("pointerdown", () => front(w)));
+
+/* drag windows by the title bar (wide screens only) */
+document.querySelectorAll("[data-drag]").forEach(bar => {
+  bar.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button") || innerWidth <= 760) return;
+    const w = bar.parentElement, desk = $("desk").getBoundingClientRect();
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    bar.setPointerCapture(e.pointerId); bar.style.cursor = "grabbing";
+    const move = (ev) => {
+      w.style.left = Math.min(Math.max(0, ev.clientX - sx), desk.width - 60) + "px";
+      w.style.top = Math.min(Math.max(0, ev.clientY - sy), desk.height - 30) + "px";
+    };
+    const up = () => { bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); bar.style.cursor = ""; };
+    bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", up);
+  });
+});
+
+/* clock, Reykjavík time */
+function tick() {
+  try { $("clock").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Atlantic/Reykjavik" }); } catch (e) {}
+}
+tick(); setInterval(tick, 20000);
+
+openFolder("interviews");
+load(0, false);
+front($("w-player"));
+</script>
+
+</body></html>
